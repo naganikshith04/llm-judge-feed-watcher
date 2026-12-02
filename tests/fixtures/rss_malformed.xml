@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>Broken</title><link>http://feed.test/</link><description>fixture</description>
+<item><title>Intact entry</title><guid>ok1</guid><description>This one is fine.</description></item>
+<item><title>Broken entry</title><guid>bad1</guid><description>Unclosed &nbsp; description
+</item>

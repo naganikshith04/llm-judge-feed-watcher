@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>Fixture</title><link>http://feed.test/</link><description>fixture</description>
+<lastBuildDate>Tue, 02 Jun 2026 09:00:00 GMT</lastBuildDate>
+<item><title>Release 1.2</title><guid>g3</guid><link>http://feed.test/3</link><description>Release 1.2 adds dark mode.</description><pubDate>Mon, 01 Jun 2026 12:00:00 GMT</pubDate></item>
+<item><title>Pricing update</title><guid>g1</guid><link>http://feed.test/1</link><description>The Pro plan costs $19 per month.</description><pubDate>Mon, 01 Jun 2026 10:00:00 GMT</pubDate></item>
+<item><title>Maintenance</title><guid>g2</guid><link>http://feed.test/2</link><description>Scheduled maintenance on Sunday.</description><pubDate>Mon, 01 Jun 2026 11:00:00 GMT</pubDate></item>
+</channel></rss>

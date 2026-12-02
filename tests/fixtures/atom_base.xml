@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Atom fixture</title><id>urn:feed:fixture</id><updated>2026-06-01T13:00:00Z</updated>
+<entry><title>First post</title><id>urn:entry:1</id><link href="http://feed.test/a1"/><updated>2026-06-01T10:00:00Z</updated><summary>Hello from the first post.</summary></entry>
+<entry><title>Second post</title><id>urn:entry:2</id><link href="http://feed.test/a2"/><updated>2026-06-01T11:00:00Z</updated><content type="html">&lt;p&gt;Body of the &lt;b&gt;second&lt;/b&gt; post.&lt;/p&gt;</content></entry>
+</feed>

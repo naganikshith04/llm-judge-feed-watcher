@@ -1,0 +1,9 @@
+fastapi==0.165.0
+uvicorn==0.55.0
+httpx==0.29.0
+feedparser==6.0.14
+ollama==0.6.4
+pydantic==2.14.4
+beautifulsoup4==4.15.0
+protego==0.7.0
+pytest==9.2.0

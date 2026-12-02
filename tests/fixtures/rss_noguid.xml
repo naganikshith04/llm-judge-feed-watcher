@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>No guid</title><link>http://feed.test/</link><description>fixture</description>
+<item><title>Has link</title><link>http://feed.test/post-1</link><description>Entry with a link only.</description></item>
+<item><title>Has nothing</title><description>Entry with neither guid nor link.</description><pubDate>Mon, 01 Jun 2026 09:00:00 GMT</pubDate></item>
+</channel></rss>
