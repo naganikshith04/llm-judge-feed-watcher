@@ -13,7 +13,7 @@ Built with AI assistance.
 - A Next.js dashboard shows one strip chart per source with a draggable threshold, a margin-note detail view, a filterable history table, corrections and an eval page.
 - `POST /replay` re-judges stored diffs with another model or prompt version and keeps the old verdicts as history.
 
-Screenshot: not committed. Run the demo below and open the dashboard to see it.
+Screenshot: none is committed yet. Run the demo below and open the dashboard to see it.
 
 ## Quickstart
 
@@ -25,15 +25,18 @@ cd web && npm install && cd ..
 make dev
 ```
 
-`make dev` seeds a local demo (a scripted feed and page served from 127.0.0.1, three scripted check rounds, judged by a small keyword stand-in), then starts the demo server, the API on `http://127.0.0.1:8000` and the dashboard on `http://localhost:3000`. On Windows without `make`, run `scripts/dev.ps1` in PowerShell, which does the same. Seeded sources are labelled **demo data** in the UI and are not results of anything.
+`make dev` seeds a local demo (a scripted feed and page served from 127.0.0.1, three scripted check rounds, judged by a small keyword stand-in), then starts the demo server, the API on `http://127.0.0.1:8000` and the dashboard on `http://127.0.0.1:3000` (the API also accepts `http://localhost:3000` as an origin). On Windows without `make`, run `scripts/dev.ps1` in PowerShell, which does the same. Seeded sources are labelled **demo data** in the UI and are not results of anything.
 
 To use a real model instead of the stand-in:
 
 ```bash
 ollama pull llama3.1:8b
+rm -f watcher.db   # seeding skips sources that already exist, so reset first (stop make dev)
 cd backend
-python -m watcher.seed --judge ollama
+WATCHER_DB_PATH=../watcher.db python -m watcher.seed --judge ollama
 ```
+
+On PowerShell: `Remove-Item watcher.db -ErrorAction SilentlyContinue; cd backend; $env:WATCHER_DB_PATH = "../watcher.db"; python -m watcher.seed --judge ollama`. Without `WATCHER_DB_PATH=../watcher.db` the seed writes to `backend/watcher.db`, which `make dev` does not serve.
 
 Settings come from environment variables; see [.env.example](.env.example). The defaults are a 15 minute minimum interval per host, a 2 MiB response cap, 5 redirects, and an empty SSRF allowlist. To watch a host on your own LAN, add it to `WATCHER_SSRF_ALLOWLIST`.
 

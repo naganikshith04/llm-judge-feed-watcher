@@ -139,7 +139,15 @@ def create_app(
     app.state.scheduler = scheduler
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[settings.dashboard_origin],
+        allow_origins=list(
+            dict.fromkeys(
+                [
+                    settings.dashboard_origin,
+                    # `next dev -H 127.0.0.1` prints this URL, so accept it too.
+                    settings.dashboard_origin.replace("//localhost:", "//127.0.0.1:"),
+                ]
+            )
+        ),
         allow_methods=["GET", "POST", "PUT", "DELETE"],
         allow_headers=["Content-Type"],
     )
