@@ -31,6 +31,7 @@ To use a real model instead of the stand-in:
 
 ```bash
 ollama pull llama3.1:8b
+cd backend
 python -m watcher.seed --judge ollama
 ```
 
@@ -103,7 +104,16 @@ python -m eval.run --model llama3.1:8b --split dev --spot-check
 
 Results are written to `eval/results/<model>-<promptversion>.json` and summarised in [eval/RESULTS.md](eval/RESULTS.md); the dashboard `/eval` page shows the same file. The held-out split should be run once per final prompt version (the harness refuses to overwrite without `--force`). If Ollama is not reachable it exits with a message and writes nothing.
 
-**Results: none yet.** No model has been run and no real (mined or snapshot) pairs have been added, so this README reports no scores, no model comparison and no confidence-interval table. Until a run exists, the judge's accuracy is an open claim, not a result. Scores will be added only from harness output, labelled indicative on n=40 held-out with the exact model tags and Ollama version. CI fails if `eval/RESULTS.md` mentions a model without a matching results file.
+**Results (one model, indicative).** One run exists: `llama3.2` with prompt v1 on Ollama 0.23.3, held-out split, n=40, 3 runs per item. Brackets are Wilson 95% intervals, copied from [eval/results/llama3.2-v1.json](eval/results/llama3.2-v1.json).
+
+| Method | Precision | Recall | F1 | False-alert rate |
+|---|---|---|---|---|
+| LLM judge (llama3.2) | 0.655 [0.473, 0.801] | 1.000 [0.832, 1.000] | 0.792 | 0.476 [0.283, 0.676] |
+| always significant | 0.475 [0.329, 0.625] | 1.000 [0.832, 1.000] | 0.644 | 1.000 [0.845, 1.000] |
+| char-ratio threshold (t=0.350, tuned on dev) | 0.594 [0.423, 0.745] | 1.000 [0.832, 1.000] | 0.745 | 0.619 [0.409, 0.792] |
+| normalize, flag any change | 0.594 [0.423, 0.745] | 1.000 [0.832, 1.000] | 0.745 | 0.619 [0.409, 0.792] |
+
+The judge missed no significant change (recall 1.000) but raised false alerts on 10 of 21 noise items (0.476), and its F1 is only modestly above the baselines. Agreement across the 3 runs was 1.000 with 0 judge failures. These numbers are on author-written pairs, so they say little about real feeds. No second model has been run, so there is no model comparison yet. CI fails if `eval/RESULTS.md` mentions a model without a matching results file.
 
 To add your own labeled diffs, append JSON lines in the same schema (see `eval/schema.py`), or export your corrections from the History page. Keep ids unique and keep the dev/held-out counts the dataset test expects, or extend that test deliberately.
 
@@ -116,7 +126,7 @@ To add your own labeled diffs, append JSON lines in the same schema (see `eval/s
 - Structured output from Ollama requires a local model that supports it; no hosted API is used.
 - Single user, no auth. Bind to localhost (the defaults do) and do not expose the API.
 - DNS is checked before each request, but the HTTP client resolves again when it connects, so a DNS-rebinding race is not fully closed.
-- No judge accuracy has been measured yet (see Evaluation), so the judge's quality is unverified. The pytest suite and Node tests run offline in CI; this README does not report a local test run.
+- Judge accuracy has been measured for one small model on synthetic pairs only (see Evaluation); there is no two-model comparison and no real-data result. The pytest suite and Node tests run offline in CI; this README does not report a local test run.
 - The seeded demo judge is a keyword rule, not an LLM. Its labels say nothing about model quality.
 
 ## License
