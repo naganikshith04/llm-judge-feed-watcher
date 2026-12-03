@@ -103,7 +103,7 @@ python -m eval.run --model llama3.1:8b --split dev --spot-check
 
 Results are written to `eval/results/<model>-<promptversion>.json` and summarised in [eval/RESULTS.md](eval/RESULTS.md); the dashboard `/eval` page shows the same file. The held-out split should be run once per final prompt version (the harness refuses to overwrite without `--force`). If Ollama is not reachable it exits with a message and writes nothing.
 
-**Results: none yet.** No model has been run, so this README reports no scores. They will be added after the first real run, taken only from the harness output, and labelled indicative on n=40 held-out with the exact model tags and Ollama version. CI fails if `eval/RESULTS.md` mentions a model without a matching results file.
+**Results: none yet.** No model has been run and no real (mined or snapshot) pairs have been added, so this README reports no scores, no model comparison and no confidence-interval table. Until a run exists, the judge's accuracy is an open claim, not a result. Scores will be added only from harness output, labelled indicative on n=40 held-out with the exact model tags and Ollama version. CI fails if `eval/RESULTS.md` mentions a model without a matching results file.
 
 To add your own labeled diffs, append JSON lines in the same schema (see `eval/schema.py`), or export your corrections from the History page. Keep ids unique and keep the dev/held-out counts the dataset test expects, or extend that test deliberately.
 
@@ -116,7 +116,7 @@ To add your own labeled diffs, append JSON lines in the same schema (see `eval/s
 - Structured output from Ollama requires a local model that supports it; no hosted API is used.
 - Single user, no auth. Bind to localhost (the defaults do) and do not expose the API.
 - DNS is checked before each request, but the HTTP client resolves again when it connects, so a DNS-rebinding race is not fully closed.
-- The dashboard has no committed lockfile yet; run `npm install` and commit `web/package-lock.json` to make CI use `npm ci`. The pytest suite and Node tests were written without being run in the authoring environment, so treat the first CI run as the real check.
+- No judge accuracy has been measured yet (see Evaluation), so the judge's quality is unverified. The pytest suite and Node tests run offline in CI; this README does not report a local test run.
 - The seeded demo judge is a keyword rule, not an LLM. Its labels say nothing about model quality.
 
 ## License

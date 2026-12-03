@@ -1,0 +1,55 @@
+{
+  "note": "Copy of shared/threshold_vectors.json so web tests run when the web folder is used on its own. Keep identical.",
+  "cases": [
+    {"name": "empty", "threshold": 0.5, "points": [], "expected": 0},
+    {
+      "name": "boundary is inclusive",
+      "threshold": 0.7,
+      "points": [
+        {"status": "judged", "label": "significant", "confidence": 0.7},
+        {"status": "judged", "label": "significant", "confidence": 0.69},
+        {"status": "judged", "label": "significant", "confidence": 0.71}
+      ],
+      "expected": 2
+    },
+    {
+      "name": "noise never counts",
+      "threshold": 0.1,
+      "points": [
+        {"status": "judged", "label": "noise", "confidence": 0.99},
+        {"status": "judged", "label": "significant", "confidence": 0.2}
+      ],
+      "expected": 1
+    },
+    {
+      "name": "unjudged and failed are ignored",
+      "threshold": 0,
+      "points": [
+        {"status": "pending_judge", "label": null, "confidence": null},
+        {"status": "judge_failed", "label": null, "confidence": null},
+        {"status": "prefiltered", "label": null, "confidence": null},
+        {"status": "judged", "label": "significant", "confidence": 0.01}
+      ],
+      "expected": 1
+    },
+    {
+      "name": "threshold zero counts every judged significant",
+      "threshold": 0,
+      "points": [
+        {"status": "judged", "label": "significant", "confidence": 0.3},
+        {"status": "judged", "label": "significant", "confidence": 0.6},
+        {"status": "judged", "label": "significant", "confidence": 1.0}
+      ],
+      "expected": 3
+    },
+    {
+      "name": "threshold one counts only certainty",
+      "threshold": 1,
+      "points": [
+        {"status": "judged", "label": "significant", "confidence": 0.99},
+        {"status": "judged", "label": "significant", "confidence": 1.0}
+      ],
+      "expected": 1
+    }
+  ]
+}

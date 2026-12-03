@@ -10,9 +10,19 @@ interface Case {
   expected: number;
 }
 
-const vectors = JSON.parse(
-  readFileSync(new URL("../../shared/threshold_vectors.json", import.meta.url), "utf8"),
-) as { cases: Case[] };
+function loadVectors(): { cases: Case[] } {
+  // Prefer the shared fixture; fall back to the in-web copy when web/ is used on its own.
+  for (const rel of ["../../shared/threshold_vectors.json", "./fixtures/threshold_vectors.json"]) {
+    try {
+      return JSON.parse(readFileSync(new URL(rel, import.meta.url), "utf8")) as { cases: Case[] };
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+    }
+  }
+  throw new Error("threshold_vectors.json not found");
+}
+
+const vectors = loadVectors();
 
 for (const c of vectors.cases) {
   test(`shared vector: ${c.name}`, () => {

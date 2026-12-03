@@ -71,7 +71,16 @@ def main(argv: list[str] | None = None) -> int:
     settings = Settings(
         **{**base.__dict__, "db_path": args.db or base.db_path, "min_host_interval_s": 0, "ssrf_allowlist": ("127.0.0.1",)}
     )
-    server = DemoServer(args.port).start()
+    try:
+        server = DemoServer(args.port)
+    except OSError as exc:
+        # Port already taken (often a demo server from an earlier run).
+        if args.serve_only:
+            print(f"demo port {args.port} is already in use ({exc}); assuming a demo feed is already running")
+            return 0
+        print(f"demo port {args.port} is in use ({exc}); seeding on a free port instead")
+        server = DemoServer(0)
+    server.start()
     try:
         if args.serve_only:
             server.step = 2
